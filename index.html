@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SproutRoute — AI-Powered Family Trip Planner</title>
+  <meta name="description" content="Plan stress-free family trips in minutes. AI-generated itineraries, real weather forecasts, smart packing lists, and car seat safety guidance for every destination.">
+  <meta property="og:title" content="SproutRoute — AI-Powered Family Trip Planner">
+  <meta property="og:description" content="Plan stress-free family trips in minutes. AI itineraries, weather, packing lists & car seat safety.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.sproutroute.app">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --green-50: #f0fdf4;
+      --green-100: #dcfce7;
+      --green-200: #bbf7d0;
+      --green-400: #4ade80;
+      --green-500: #22c55e;
+      --green-600: #16a34a;
+      --green-700: #15803d;
+      --green-800: #166534;
+      --green-900: #14532d;
+      --gray-50: #f9fafb;
+      --gray-100: #f3f4f6;
+      --gray-200: #e5e7eb;
+      --gray-300: #d1d5db;
+      --gray-500: #6b7280;
+      --gray-600: #4b5563;
+      --gray-700: #374151;
+      --gray-800: #1f2937;
+      --gray-900: #111827;
+      --white: #ffffff;
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.07), 0 2px 4px -2px rgba(0,0,0,0.05);
+      --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.08), 0 4px 6px -4px rgba(0,0,0,0.04);
+      --shadow-xl: 0 20px 25px -5px rgba(0,0,0,0.08), 0 8px 10px -6px rgba(0,0,0,0.04);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--gray-800);
+      line-height: 1.6;
+      background: var(--white);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── Navigation ─── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--gray-200);
+      padding: 0.75rem 0;
+    }
+    .nav-inner {
+      max-width: 1200px; margin: 0 auto; padding: 0 1.5rem;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .nav-brand {
+      display: flex; align-items: center; gap: 0.6rem;
+      text-decoration: none; color: var(--gray-900);
+    }
+    .nav-brand img { height: 36px; width: 36px; }
+    .nav-brand span {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700; font-size: 1.25rem;
+    }
+    .nav-links { display: flex; align-items: center; gap: 2rem; }
+    .nav-links a {
+      text-decoration: none; color: var(--gray-600);
+      font-size: 0.9rem; font-weight: 500; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--green-600); }
+    .nav-cta {
+      background: var(--green-600); color: var(--white) !important;
+      padding: 0.5rem 1.25rem; border-radius: 8px;
+      font-weight: 600 !important; transition: background 0.2s;
+    }
+    .nav-cta:hover { background: var(--green-700); color: var(--white) !important; }
+    .mobile-menu { display: none; background: none; border: none; cursor: pointer; padding: 0.5rem; }
+    .mobile-menu svg { width: 24px; height: 24px; color: var(--gray-700); }
+
+    /* ─── Hero ─── */
+    .hero {
+      padding: 5rem 1.5rem 4rem;
+      background: linear-gradient(170deg, var(--green-50) 0%, var(--white) 50%, var(--gray-50) 100%);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; top: -200px; right: -200px;
+      width: 600px; height: 600px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(74,222,128,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute; bottom: -150px; left: -150px;
+      width: 400px; height: 400px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(34,197,94,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-inner { max-width: 800px; margin: 0 auto; position: relative; z-index: 1; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      background: var(--green-100); color: var(--green-700);
+      border: 1px solid var(--green-200);
+      font-size: 0.82rem; font-weight: 600; padding: 0.35rem 1rem;
+      border-radius: 100px; margin-bottom: 1.5rem;
+    }
+    .hero-badge .dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--green-500); animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+    .hero h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.5rem, 5.5vw, 4rem);
+      font-weight: 800; line-height: 1.1;
+      color: var(--gray-900); margin-bottom: 1.25rem;
+    }
+    .hero h1 .highlight { color: var(--green-600); }
+    .hero p {
+      font-size: clamp(1.05rem, 2vw, 1.2rem);
+      color: var(--gray-600); max-width: 600px; margin: 0 auto 2rem;
+      line-height: 1.7;
+    }
+    .hero-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.85rem 1.75rem; border-radius: 10px;
+      font-weight: 600; font-size: 1rem;
+      text-decoration: none; transition: all 0.2s;
+      border: 2px solid transparent;
+    }
+    .btn-primary {
+      background: var(--green-600); color: var(--white);
+      border-color: var(--green-600);
+      box-shadow: 0 4px 14px rgba(22,163,74,0.3);
+    }
+    .btn-primary:hover {
+      background: var(--green-700); border-color: var(--green-700);
+      box-shadow: 0 6px 20px rgba(22,163,74,0.35);
+      transform: translateY(-1px);
+    }
+    .btn-secondary {
+      background: var(--white); color: var(--gray-700);
+      border-color: var(--gray-300);
+    }
+    .btn-secondary:hover {
+      border-color: var(--green-400); color: var(--green-700);
+      background: var(--green-50);
+    }
+
+    /* ─── Section Layout ─── */
+    section { padding: 5rem 1.5rem; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-tag {
+      display: inline-block;
+      background: var(--green-50); color: var(--green-700);
+      border: 1px solid var(--green-200); border-radius: 100px;
+      padding: 0.3rem 1rem; font-size: 0.78rem; font-weight: 600;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+      font-weight: 700; color: var(--gray-900);
+      margin-bottom: 1rem; line-height: 1.2;
+    }
+    .section-desc {
+      font-size: 1.05rem; color: var(--gray-500);
+      max-width: 600px; margin-bottom: 3rem;
+    }
+
+    /* ─── Features Grid ─── */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    .feature-card {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: 16px; padding: 2rem;
+      transition: all 0.25s;
+      position: relative;
+    }
+    .feature-card:hover {
+      border-color: var(--green-300);
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-2px);
+    }
+    .feature-icon {
+      width: 48px; height: 48px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; margin-bottom: 1.25rem;
+    }
+    .feature-icon.itinerary { background: rgba(59,130,246,0.1); }
+    .feature-icon.weather { background: rgba(251,191,36,0.12); }
+    .feature-icon.packing { background: rgba(168,85,247,0.1); }
+    .feature-icon.safety { background: rgba(239,68,68,0.08); }
+    .feature-icon.advisory { background: rgba(34,197,94,0.1); }
+    .feature-icon.neighborhood { background: rgba(14,165,233,0.1); }
+    .feature-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700; font-size: 1.1rem;
+      margin-bottom: 0.6rem; color: var(--gray-900);
+    }
+    .feature-card p {
+      font-size: 0.92rem; color: var(--gray-500); line-height: 1.6;
+    }
+
+    /* ─── How It Works ─── */
+    .how-it-works { background: var(--gray-50); }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+    .step {
+      text-align: center; padding: 1.5rem;
+    }
+    .step-num {
+      width: 48px; height: 48px; border-radius: 50%;
+      background: var(--green-600); color: var(--white);
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700; font-size: 1.2rem;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 1.25rem;
+    }
+    .step h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700; font-size: 1.1rem;
+      margin-bottom: 0.5rem; color: var(--gray-900);
+    }
+    .step p { font-size: 0.92rem; color: var(--gray-500); }
+
+    /* ─── Screenshots ─── */
+    .screenshots { text-align: center; }
+    .phone-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      max-width: 700px; margin: 0 auto;
+    }
+    .phone-frame {
+      border-radius: 24px; overflow: hidden;
+      border: 2px solid var(--gray-200);
+      box-shadow: var(--shadow-xl);
+      background: var(--white);
+      transition: transform 0.3s;
+    }
+    .phone-frame:hover { transform: scale(1.03); }
+    .phone-frame img { width: 100%; height: auto; display: block; }
+    .phone-label {
+      text-align: center; margin-top: 0.75rem;
+      font-size: 0.82rem; color: var(--gray-500); font-weight: 500;
+    }
+    .ss-row-label {
+      font-size: 0.75rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.1em;
+      color: var(--green-600); margin-bottom: 0.75rem;
+      margin-top: 2.5rem;
+    }
+    .ss-row-label:first-of-type { margin-top: 0; }
+
+    /* ─── Countries ─── */
+    .countries-bar {
+      display: flex; justify-content: center;
+      gap: 2rem; flex-wrap: wrap; margin-top: 2rem;
+    }
+    .country-pill {
+      display: flex; align-items: center; gap: 0.5rem;
+      background: var(--white); border: 1px solid var(--gray-200);
+      border-radius: 100px; padding: 0.5rem 1.25rem;
+      font-size: 0.9rem; font-weight: 500; color: var(--gray-700);
+    }
+
+    /* ─── CTA Section ─── */
+    .cta-section {
+      background: linear-gradient(135deg, var(--green-700) 0%, var(--green-600) 50%, var(--green-500) 100%);
+      color: var(--white); text-align: center;
+      padding: 5rem 1.5rem;
+    }
+    .cta-section h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 800; margin-bottom: 1rem;
+    }
+    .cta-section p {
+      font-size: 1.1rem; opacity: 0.9; max-width: 500px;
+      margin: 0 auto 2rem;
+    }
+    .btn-white {
+      background: var(--white); color: var(--green-700);
+      border-color: var(--white);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+    }
+    .btn-white:hover {
+      background: var(--green-50);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+    }
+
+    /* ─── Footer ─── */
+    footer {
+      background: var(--gray-900); color: var(--gray-300);
+      padding: 3rem 1.5rem 2rem;
+    }
+    .footer-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: flex; justify-content: space-between;
+      align-items: flex-start; flex-wrap: wrap; gap: 2rem;
+    }
+    .footer-brand {
+      display: flex; align-items: center; gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .footer-brand img { height: 28px; width: 28px; }
+    .footer-brand span {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700; font-size: 1.1rem; color: var(--white);
+    }
+    .footer-tagline { font-size: 0.85rem; color: var(--gray-500); }
+    .footer-links { display: flex; gap: 3rem; }
+    .footer-col h4 {
+      font-size: 0.8rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--gray-400); margin-bottom: 0.75rem;
+    }
+    .footer-col a {
+      display: block; color: var(--gray-400);
+      text-decoration: none; font-size: 0.88rem;
+      padding: 0.2rem 0; transition: color 0.2s;
+    }
+    .footer-col a:hover { color: var(--green-400); }
+    .footer-bottom {
+      max-width: 1100px; margin: 2rem auto 0;
+      padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.08);
+      text-align: center; font-size: 0.8rem; color: var(--gray-500);
+    }
+
+    /* ─── App Store Badges ─── */
+    .store-badges {
+      display: flex; gap: 1rem; justify-content: center;
+      margin-top: 1.5rem; flex-wrap: wrap; align-items: center;
+    }
+    .store-badge {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      background: var(--gray-900); color: var(--white);
+      padding: 0.55rem 1.2rem; border-radius: 10px;
+      text-decoration: none; font-size: 0.85rem;
+      border: 1px solid var(--gray-700);
+      opacity: 0.85; cursor: default; position: relative;
+    }
+    .store-badge .badge-icon { font-size: 1.2rem; }
+    .store-badge .badge-text { line-height: 1.1; text-align: left; }
+    .store-badge .badge-label { font-size: 0.6rem; color: #999; display: block; }
+    .store-badge .badge-name { font-weight: 700; display: block; }
+    .coming-pill {
+      position: absolute; top: -7px; right: -7px;
+      background: #f97316; color: var(--white);
+      font-size: 0.55rem; font-weight: 800;
+      padding: 0.1rem 0.4rem; border-radius: 20px;
+      text-transform: uppercase; letter-spacing: 0.04em;
+    }
+
+    /* ─── Responsive ─── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .mobile-menu { display: block; }
+      .nav-links.open {
+        display: flex; flex-direction: column;
+        position: absolute; top: 100%; left: 0; right: 0;
+        background: var(--white); padding: 1rem;
+        border-bottom: 1px solid var(--gray-200);
+        box-shadow: var(--shadow-lg);
+      }
+      .steps-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+      .phone-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+      .features-grid { grid-template-columns: 1fr; }
+      .social-inner { gap: 2rem; }
+      .footer-inner { flex-direction: column; }
+      .footer-links { gap: 2rem; }
+      section { padding: 3.5rem 1.25rem; }
+    }
+    @media (max-width: 480px) {
+      .phone-grid { grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+      .hero { padding: 3rem 1.25rem 2.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+  <div class="nav-inner">
+    <a href="/" class="nav-brand">
+      <img src="assets/logo.png" alt="SproutRoute logo">
+      <span>SproutRoute</span>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#features">Features</a>
+      <a href="#how-it-works">How It Works</a>
+      <a href="#preview">Preview</a>
+      <a href="https://sproutroute-production.up.railway.app" class="nav-cta" target="_blank" rel="noopener">Plan a Trip</a>
+    </div>
+    <button class="mobile-menu" onclick="document.getElementById('navLinks').classList.toggle('open')" aria-label="Toggle menu">
+      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+    </button>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">
+      <span class="dot"></span>
+      Live now &mdash; free to use
+    </div>
+    <h1>Your family's next adventure, <span class="highlight">planned by AI.</span></h1>
+    <p>Just describe your dream family trip &mdash; "beach vacation in California with toddlers" &mdash; and our AI builds a complete plan: day-by-day itinerary, real weather, smart packing list, and car seat safety for every state and country.</p>
+    <div class="hero-buttons">
+      <a href="https://sproutroute-production.up.railway.app" class="btn btn-primary" target="_blank" rel="noopener">
+        Plan Your Trip &rarr;
+      </a>
+      <a href="#features" class="btn btn-secondary">See What's Included</a>
+    </div>
+    <div class="store-badges">
+      <div class="store-badge">
+        <span class="badge-icon">&#63743;</span>
+        <span class="badge-text">
+          <span class="badge-label">Download on the</span>
+          <span class="badge-name">App Store</span>
+        </span>
+        <span class="coming-pill">Soon</span>
+      </div>
+      <div class="store-badge">
+        <span class="badge-icon">&#9654;</span>
+        <span class="badge-text">
+          <span class="badge-label">Get it on</span>
+          <span class="badge-name">Google Play</span>
+        </span>
+        <span class="coming-pill">Soon</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features -->
+<section id="features">
+  <div class="section-inner">
+    <span class="section-tag">Features</span>
+    <h2 class="section-title">Everything your family needs before a trip.</h2>
+    <p class="section-desc">One request. Six trip-planning tools. All personalized to your kids, destination, and travel dates.</p>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon itinerary">&#128506;</div>
+        <h3>AI Trip Itinerary</h3>
+        <p>Describe your dream trip in plain English. Our AI creates a day-by-day plan with age-appropriate activities, local restaurants, and hidden gems &mdash; then customize it with a single tap.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon weather">&#9925;</div>
+        <h3>Real Weather Forecasts</h3>
+        <p>See real forecasts for your exact travel dates. We check multiple weather services so you know whether to pack sunscreen or rain boots.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon packing">&#127890;</div>
+        <h3>Smart Packing Lists</h3>
+        <p>Never forget the diaper bag again. AI builds your packing list based on where you're going, how long, and how old your kids are. Check items off as you pack.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon safety">&#129681;</div>
+        <h3>Car Seat Safety</h3>
+        <p>Flying to a new state? Renting a car abroad? Get the exact car seat requirements for your destination &mdash; all 50 US states, Canada, UK, Australia, and the EU.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon advisory">&#127758;</div>
+        <h3>Travel Advisories</h3>
+        <p>Before you book, know what to expect. Real-time safety levels from the US State Department for every country.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon neighborhood">&#128202;</div>
+        <h3>Neighborhood Safety</h3>
+        <p>See safety scores for 65,000+ neighborhoods worldwide. Know which areas are family-friendly before you arrive.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Trust Signals -->
+<section style="background: var(--white); border-top: 1px solid var(--gray-200); border-bottom: 1px solid var(--gray-200);">
+  <div class="section-inner" style="text-align: center;">
+    <span class="section-tag">By the Numbers</span>
+    <h2 class="section-title">Built for real families.</h2>
+    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; max-width: 700px; margin: 2rem auto 0;">
+      <div>
+        <div style="font-family: 'Space Grotesk', sans-serif; font-weight: 800; font-size: clamp(1.75rem, 3vw, 2.25rem); color: var(--green-600);">167</div>
+        <div style="font-size: 0.82rem; color: var(--gray-500); font-weight: 500;">automated tests</div>
+      </div>
+      <div>
+        <div style="font-family: 'Space Grotesk', sans-serif; font-weight: 800; font-size: clamp(1.75rem, 3vw, 2.25rem); color: var(--green-600);">4</div>
+        <div style="font-size: 0.82rem; color: var(--gray-500); font-weight: 500;">countries supported</div>
+      </div>
+      <div>
+        <div style="font-family: 'Space Grotesk', sans-serif; font-weight: 800; font-size: clamp(1.75rem, 3vw, 2.25rem); color: var(--green-600);">&lt;4s</div>
+        <div style="font-size: 0.82rem; color: var(--gray-500); font-weight: 500;">trip generation</div>
+      </div>
+      <div>
+        <div style="font-family: 'Space Grotesk', sans-serif; font-weight: 800; font-size: clamp(1.75rem, 3vw, 2.25rem); color: var(--green-600);">50</div>
+        <div style="font-size: 0.82rem; color: var(--gray-500); font-weight: 500;">US states covered</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- What Makes Us Different -->
+<section>
+  <div class="section-inner" style="text-align: center;">
+    <span class="section-tag">Why SproutRoute</span>
+    <h2 class="section-title">Not just another trip planner.</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; max-width: 900px; margin: 2rem auto 0; text-align: left;">
+      <div style="padding: 1.25rem; border: 1px solid var(--gray-200); border-radius: 12px;">
+        <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">&#128172;</div>
+        <div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 0.95rem; margin-bottom: 0.35rem; color: var(--gray-900);">Natural language input</div>
+        <div style="font-size: 0.85rem; color: var(--gray-500);">Just describe your trip &mdash; no forms to fill out.</div>
+      </div>
+      <div style="padding: 1.25rem; border: 1px solid var(--gray-200); border-radius: 12px;">
+        <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">&#128674;</div>
+        <div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 0.95rem; margin-bottom: 0.35rem; color: var(--gray-900);">Cruise support</div>
+        <div style="font-size: 0.85rem; color: var(--gray-500);">Port days, sea days, and shore excursions built in.</div>
+      </div>
+      <div style="padding: 1.25rem; border: 1px solid var(--gray-200); border-radius: 12px;">
+        <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">&#9998;</div>
+        <div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 0.95rem; margin-bottom: 0.35rem; color: var(--gray-900);">Customize anytime</div>
+        <div style="font-size: 0.85rem; color: var(--gray-500);">Swap activities, regenerate your plan with one tap.</div>
+      </div>
+      <div style="padding: 1.25rem; border: 1px solid var(--gray-200); border-radius: 12px;">
+        <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">&#127758;</div>
+        <div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 0.95rem; margin-bottom: 0.35rem; color: var(--gray-900);">Works worldwide</div>
+        <div style="font-size: 0.85rem; color: var(--gray-500);">US, Canada, UK, Australia &mdash; and growing.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How It Works -->
+<section class="how-it-works" id="how-it-works">
+  <div class="section-inner">
+    <span class="section-tag">How It Works</span>
+    <h2 class="section-title">Three steps. That's it.</h2>
+    <p class="section-desc">No sign-ups, no credit cards, no complicated forms. Describe your trip and let AI handle the rest.</p>
+    <div class="steps-grid">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>Describe your trip</h3>
+        <p>Type something like "beach trip in Florida with a 3-year-old." Our AI figures out the destination, activities, and trip type.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>Review &amp; customize</h3>
+        <p>See AI-suggested destinations and activities. Toggle what you want, pick your dates, and add your kids' ages.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>Get your plan</h3>
+        <p>Swipe through your day-by-day itinerary, check off packing items, and review car seat laws &mdash; all personalized to your family.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- App Preview / Screenshots -->
+<section class="screenshots" id="preview">
+  <div class="section-inner">
+    <span class="section-tag">App Preview</span>
+    <h2 class="section-title">See it in action.</h2>
+    <p class="section-desc" style="margin-left:auto; margin-right:auto">Real screenshots from the SproutRoute mobile app, built for iOS and Android.</p>
+
+    <div class="ss-row-label">The 3-Step Wizard</div>
+    <div class="phone-grid">
+      <div>
+        <div class="phone-frame">
+          <img src="https://www.nitishprasad.com/assets/screenshots/location-picker.jpg" alt="Step 1 — Describe your trip" loading="lazy">
+        </div>
+        <div class="phone-label">Describe Your Trip</div>
+      </div>
+      <div>
+        <div class="phone-frame">
+          <img src="https://www.nitishprasad.com/assets/screenshots/date-picker.jpg" alt="Step 2 — Date picker" loading="lazy">
+        </div>
+        <div class="phone-label">Travel Dates</div>
+      </div>
+      <div>
+        <div class="phone-frame">
+          <img src="https://www.nitishprasad.com/assets/screenshots/whos-coming.jpg" alt="Step 3 — Kids and activities" loading="lazy">
+        </div>
+        <div class="phone-label">Kids &amp; Activities</div>
+      </div>
+    </div>
+
+    <div class="ss-row-label">Your Trip Plan</div>
+    <div class="phone-grid">
+      <div>
+        <div class="phone-frame">
+          <img src="https://www.nitishprasad.com/assets/screenshots/itinerary.jpg" alt="Itinerary with weather" loading="lazy">
+        </div>
+        <div class="phone-label">Itinerary + Weather</div>
+      </div>
+      <div>
+        <div class="phone-frame">
+          <img src="https://www.nitishprasad.com/assets/screenshots/packing-list.jpg" alt="Packing list" loading="lazy">
+        </div>
+        <div class="phone-label">Packing List</div>
+      </div>
+      <div>
+        <div class="phone-frame">
+          <img src="https://www.nitishprasad.com/assets/screenshots/safety.jpg" alt="Safety and car seats" loading="lazy">
+        </div>
+        <div class="phone-label">Safety &amp; Car Seats</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Countries -->
+<section style="background: var(--gray-50);">
+  <div class="section-inner" style="text-align: center;">
+    <span class="section-tag">Coverage</span>
+    <h2 class="section-title">Works where your family travels.</h2>
+    <p class="section-desc" style="margin-left:auto; margin-right:auto;">Full support for the US, Canada, UK, and Australia &mdash; with weather, car seat laws, and safety data for each country.</p>
+    <div class="countries-bar">
+      <div class="country-pill">&#127482;&#127480; United States</div>
+      <div class="country-pill">&#127464;&#127462; Canada</div>
+      <div class="country-pill">&#127468;&#127463; United Kingdom</div>
+      <div class="country-pill">&#127462;&#127482; Australia</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <h2>Your next family adventure starts here.</h2>
+  <p>It's free, it takes 30 seconds, and your kids will thank you for it.</p>
+  <a href="https://sproutroute-production.up.railway.app" class="btn btn-white" target="_blank" rel="noopener">
+    Start Planning &rarr;
+  </a>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="18" fill="#16a34a"/><path d="M18 8c0 5-4 8-4 12s2 6 4 8c2-2 4-4 4-8s-4-7-4-12z" fill="#fff"/><path d="M14 16c2-2 4-1 4 1M22 14c-2-1-4 0-4 2" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span>SproutRoute</span>
+      </div>
+      <div class="footer-tagline">Growing little explorers, one trip at a time.</div>
+    </div>
+    <div class="footer-links">
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="https://sproutroute-production.up.railway.app" target="_blank" rel="noopener">Open App</a>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <a href="https://github.com/prasadnitish/SproutRoute" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.nitishprasad.com/project-sproutroute" target="_blank" rel="noopener">About the Build</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    &copy; 2026 SproutRoute. Built by Nitish Prasad.
+  </div>
+</footer>
+
+</body>
+</html>
